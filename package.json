@@ -1,0 +1,19 @@
+{
+  "name": "qseal-402",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Post-Quantum HTTP 402 (x402) API Gateway & Verifiable ML-DSA-65 Receipts on QDay Aevum",
+  "scripts": {
+    "build:core": "pnpm --filter @qseal/core build",
+    "test:core": "pnpm --filter @qseal/core test",
+    "test:contracts": "cd contracts && forge test -vv",
+    "test": "pnpm test:contracts && pnpm test:core",
+    "dev:gateway": "pnpm --filter @qseal/gateway dev",
+    "dev:web": "pnpm --filter @qseal/web dev",
+    "build:web": "pnpm --filter @qseal/web build",
+    "build:gateway": "pnpm --filter @qseal/gateway build",
+    "build": "pnpm build:core && pnpm build:gateway && pnpm build:web",
+    "agent:demo": "pnpm --filter @qseal/gateway agent",
+    "keygen": "pnpm --filter @qseal/gateway keygen"
+  }
+}
